@@ -1,0 +1,77 @@
+{
+ "Version": "1.1.0",
+ "Notes": "Gizmo now plays into the mic you already use.\nYouTube links and playlists play straight away, without downloading.\nGizmo tells you about new versions and updates itself.",
+ "Parts": [
+  {
+   "Url": "gizmo-1.1.0.zip",
+   "Size": 1130800,
+   "Sha256": "813cc9349c28a21c3c47db8aaa5c45148c6ebb842b01505399de2339c2a06d97",
+   "Files": [
+    {
+     "Path": "Assets/player/index.html",
+     "Sha256": "c509adf8aa657de57c7ecdf18758962cebbf61b3ae0394aa646c21b3ddc7af7f"
+    },
+    {
+     "Path": "Gizmo.Core.dll",
+     "Sha256": "f3517f4186d33d2030ae69f6145b875ca2100943aadd1e116939d5f7d93e7e33"
+    },
+    {
+     "Path": "Gizmo.deps.json",
+     "Sha256": "2d3be012b4249f02e5ef0714c12d68e5ef15350dfebca4e1f1accb93cdb7fde8"
+    },
+    {
+     "Path": "Gizmo.dll",
+     "Sha256": "5069eeb5d0f3a2983a2ac8fb2a2f04ff41d5a5838acf89cd401db2505ee1a68f"
+    },
+    {
+     "Path": "Gizmo.exe",
+     "Sha256": "3af9fa6b5a14339eee1a6f1feaf8f3b6b98242c71c649f963db5aeab5a8c1d80"
+    },
+    {
+     "Path": "Gizmo.runtimeconfig.json",
+     "Sha256": "959972a307b058f1d3bd89e1b8a585e70ce6f2fb77c7bd8bbb9b395596014aea"
+    },
+    {
+     "Path": "Microsoft.Web.WebView2.Core.dll",
+     "Sha256": "88a3b62f45225a811cdb85df6dfd95c2bff9a0e43e3b04f813b125eaca56cc9f"
+    },
+    {
+     "Path": "Microsoft.Web.WebView2.Wpf.dll",
+     "Sha256": "9367fe5dd7a8a1362544dd22cbf665215aed30abae6da780d5567b01e2d941a3"
+    },
+    {
+     "Path": "NAudio.Core.dll",
+     "Sha256": "fcf493fc47a2f478a65303886b975fbdbf714cbb1f2d79f7fce97e4bb16b01a8"
+    },
+    {
+     "Path": "NAudio.Vorbis.dll",
+     "Sha256": "0ae4de203ffeb14cc5f10859402d3f56e9fe6689c58587d52ba4aa731ef3e8c0"
+    },
+    {
+     "Path": "NAudio.Wasapi.dll",
+     "Sha256": "618ef0e49d64e7a66dfe64bbf6ae81705b9d9683d8a9f321e5c3024d666bdf82"
+    },
+    {
+     "Path": "NVorbis.dll",
+     "Sha256": "55e7477deeb341058d5543515ed371575a415d8edcf9d0e933a41ca2dee54ad4"
+    },
+    {
+     "Path": "RNNoise.NET.dll",
+     "Sha256": "f1798d0e9992d15383f263fc7e6231b4cfcff5390024c15607375c9788753ab1"
+    },
+    {
+     "Path": "WebView2Loader.dll",
+     "Sha256": "462b36fd1be6ca9f7563466a89e57c41ef4a4def3e0a84fa885d203aea4a3aaf"
+    },
+    {
+     "Path": "rnnoise.dll",
+     "Sha256": "12e19bf7a18d13e092a5fbe5a7c5b2081f5e7b56f6d77aeab5837335f44ceedf"
+    },
+    {
+     "Path": "runtimes/win-x64/native/WebView2Loader.dll",
+     "Sha256": "462b36fd1be6ca9f7563466a89e57c41ef4a4def3e0a84fa885d203aea4a3aaf"
+    }
+   ]
+  }
+ ]
+}
