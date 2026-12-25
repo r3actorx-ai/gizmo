@@ -1,0 +1,44 @@
+<UserControl x:Class="Gizmo.Views.SpotifyView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid>
+    <ScrollViewer x:Name="LinkPage" VerticalScrollBarVisibility="Auto" Focusable="False">
+      <StackPanel MaxWidth="620" HorizontalAlignment="Left" Margin="2,0,16,20">
+        <TextBlock Style="{StaticResource H1}">Link your Spotify</TextBlock>
+        <TextBlock Style="{StaticResource P}" Margin="0,8,0,20">See your playlists and liked songs here, and play them straight into your mic. Spotify asks every app to use a Client ID. You make one once, for free, with a Premium account. A friend can also share theirs, for up to five people they add.</TextBlock>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="34"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+          <TextBlock Style="{StaticResource H1}" Foreground="{DynamicResource Muted}">1</TextBlock>
+          <StackPanel Grid.Column="1" Margin="0,4,0,22"><TextBlock Style="{StaticResource P}">Open the Spotify dashboard, sign in and choose Create app. Any name and description will do. Tick Web API.</TextBlock><Button HorizontalAlignment="Left" Margin="0,10,0,0" Click="OnDashboard">Open Spotify dashboard</Button></StackPanel>
+          <TextBlock Grid.Row="1" Style="{StaticResource H1}" Foreground="{DynamicResource Muted}">2</TextBlock>
+          <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,4,0,22"><TextBlock Style="{StaticResource P}">Put this address in the Redirect URI box, choose Add, then save.</TextBlock>
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0"><TextBox x:Name="Redirect" IsReadOnly="True" Width="290" AutomationProperties.Name="Redirect address"/><Button x:Name="Copy" Margin="8,0,0,0" Click="OnCopy">Copy</Button></StackPanel></StackPanel>
+          <TextBlock Grid.Row="2" Style="{StaticResource H1}" Foreground="{DynamicResource Muted}">3</TextBlock>
+          <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,4,0,0"><TextBlock Style="{StaticResource P}">Copy the Client ID from your new app and paste it here.</TextBlock>
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0"><TextBox x:Name="ClientId" Width="290" MaxLength="80" Tag="Client ID" AutomationProperties.Name="Client ID" TextChanged="OnClientId"/><Button x:Name="LinkButton" Margin="8,0,0,0" Style="{StaticResource Primary}" Click="OnLink">Link Spotify</Button></StackPanel>
+            <TextBlock x:Name="LinkNote" Style="{StaticResource Small}" Margin="0,10,0,0"/></StackPanel>
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+    <Grid x:Name="Browser">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <DockPanel Margin="0,0,14,0">
+        <CheckBox x:Name="ToMic" DockPanel.Dock="Bottom" Margin="4,12,4,4" Click="OnToMic" ToolTip="Only while you play Spotify from Gizmo. What you play in Spotify yourself stays private.">Send Spotify to my mic</CheckBox>
+        <ListBox x:Name="Lists" SelectionChanged="OnList" AutomationProperties.Name="Spotify playlists">
+          <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem"><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="AutomationProperties.Name" Value="{Binding Name}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="B" CornerRadius="9" Padding="8,7" Margin="0,0,6,2" Background="Transparent"><ContentPresenter/></Border>
+            <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="{DynamicResource Raised}"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="B" Property="Background" Value="{DynamicResource RaisedHover}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style></ListBox.ItemContainerStyle>
+          <ListBox.ItemTemplate><DataTemplate><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <Border Width="36" Height="36" CornerRadius="6" HorizontalAlignment="Left" Background="{DynamicResource Raised}"><Grid><TextBlock Text="{Binding Glyph}" Style="{StaticResource Glyph}" Foreground="{DynamicResource Accent}"/><Border CornerRadius="6"><Border.Background><ImageBrush ImageSource="{Binding Image, Converter={StaticResource Picture}}" Stretch="UniformToFill"/></Border.Background></Border></Grid></Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="{Binding Name}" FontFamily="{StaticResource Label}" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource Text}" TextTrimming="CharacterEllipsis"/><TextBlock Text="{Binding Detail}" FontSize="12" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis"/></StackPanel></Grid></DataTemplate></ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+      <DockPanel Grid.Column="1">
+        <Grid DockPanel.Dock="Top" Margin="0,0,8,14" MinHeight="40"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center"><TextBlock x:Name="ListName" Style="{StaticResource H2}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/><TextBlock x:Name="ListCount" Style="{StaticResource Small}"/></StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal"><Button x:Name="PlayButton" Style="{StaticResource Primary}" Click="OnPlay">Play</Button><Button x:Name="ShuffleButton" Margin="8,0,0,0" Click="OnShuffle">Shuffle</Button><Button x:Name="SaveButton" Margin="8,0,0,0" Click="OnSave" ToolTip="Adds it to your Playlists tab, where it can have a shortcut">Add to playlists</Button><Button Style="{StaticResource Icon}" Content="&#xE72C;" ToolTip="Refresh" AutomationProperties.Name="Refresh Spotify" Margin="8,0,0,0" Click="OnRefresh"/></StackPanel>
+        </Grid>
+        <Grid><ListBox x:Name="Tracks" ItemTemplate="{StaticResource RowTemplate}" ItemContainerStyle="{StaticResource BareItem}" Focusable="False" ButtonBase.Click="OnTrack" ContextMenuOpening="OnTrackMenu" ScrollViewer.ScrollChanged="OnScroll"/>
+          <TextBlock x:Name="TrackNote" Style="{StaticResource P}" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" MaxWidth="380"/></Grid>
+      </DockPanel>
+    </Grid>
+  </Grid>
+</UserControl>

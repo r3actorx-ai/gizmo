@@ -1,0 +1,37 @@
+<UserControl x:Class="Gizmo.Views.MixerPanel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:Gizmo.Controls">
+  <Border Background="{DynamicResource Surface}" CornerRadius="18" Padding="18,18,18,16">
+    <DockPanel>
+      <Button x:Name="Status" DockPanel.Dock="Top" Style="{StaticResource Quiet}" Background="{DynamicResource Well}" Padding="12,9" HorizontalContentAlignment="Left" Margin="0,0,0,16" Click="OnStatus">
+        <StackPanel Orientation="Horizontal">
+          <Ellipse x:Name="Light" Width="9" Height="9" Margin="1,5,10,0" VerticalAlignment="Top"/>
+          <TextBlock x:Name="StatusText" FontFamily="{StaticResource Body}" FontWeight="Normal" FontSize="12.5" TextWrapping="Wrap" Width="212"/>
+        </StackPanel>
+      </Button>
+      <StackPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
+        <CheckBox x:Name="Noise" Margin="0,0,0,12" Click="OnSwitch" ToolTip="Cleans your voice only. Music is added afterwards, so it stays untouched.">Noise cancellation</CheckBox>
+        <CheckBox x:Name="Lower" Margin="0,0,0,12" Click="OnSwitch" ToolTip="Music in your mic gets quieter while you speak, then comes back.">Lower music while I talk</CheckBox>
+        <CheckBox x:Name="Self" Click="OnSwitch" ToolTip="Plays your own voice in your headphones.">Hear myself</CheckBox>
+      </StackPanel>
+      <Grid MinHeight="200">
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid.Resources>
+          <Style TargetType="TextBlock" x:Key="Name" BasedOn="{StaticResource H2}"><Setter Property="FontSize" Value="13.5"/><Setter Property="TextAlignment" Value="Center"/><Setter Property="Margin" Value="0,0,0,10"/></Style>
+          <Style TargetType="TextBlock" x:Key="Value"><Setter Property="FontFamily" Value="{StaticResource Label}"/><Setter Property="FontSize" Value="14"/><Setter Property="Foreground" Value="{DynamicResource Text}"/><Setter Property="HorizontalAlignment" Value="Center"/><Setter Property="Margin" Value="0,8,0,6"/></Style>
+          <Style TargetType="ToggleButton" x:Key="Mute" BasedOn="{StaticResource ButtonCore}"><Setter Property="Width" Value="68"/><Setter Property="Padding" Value="0,7"/><Setter Property="FontSize" Value="13"/><Setter Property="Content" Value="Mute"/>
+            <Style.Triggers><Trigger Property="IsChecked" Value="True"><Setter Property="Background" Value="{DynamicResource Text}"/><Setter Property="Foreground" Value="{DynamicResource Base}"/><Setter Property="Tag" Value="{DynamicResource Text}"/><Setter Property="Content" Value="Muted"/></Trigger></Style.Triggers></Style>
+        </Grid.Resources>
+        <TextBlock Style="{StaticResource Name}" Foreground="{DynamicResource Voice}">Your voice</TextBlock>
+        <TextBlock Grid.Column="1" Style="{StaticResource Name}" Foreground="{DynamicResource Music}">Music in mic</TextBlock>
+        <TextBlock Grid.Column="2" Style="{StaticResource Name}" Foreground="{DynamicResource Monitor}">You hear</TextBlock>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center"><c:LevelMeter x:Name="VoiceMeter" Width="9" Margin="0,10" Color="{DynamicResource Voice}" Off="{DynamicResource Well}" Hot="{DynamicResource Text}"/><Slider x:Name="Voice" Style="{StaticResource Fader}" Foreground="{DynamicResource Voice}" Maximum="1.5" ValueChanged="OnFader" AutomationProperties.Name="Your voice volume"/></StackPanel>
+        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center"><c:LevelMeter x:Name="MusicMeter" Width="9" Margin="0,10" Color="{DynamicResource Music}" Off="{DynamicResource Well}" Hot="{DynamicResource Text}"/><Slider x:Name="Music" Style="{StaticResource Fader}" Foreground="{DynamicResource Music}" Maximum="1" ValueChanged="OnFader" AutomationProperties.Name="Music in mic volume"/></StackPanel>
+        <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Center"><c:LevelMeter x:Name="MonitorMeter" Width="9" Margin="0,10" Color="{DynamicResource Monitor}" Off="{DynamicResource Well}" Hot="{DynamicResource Text}"/><Slider x:Name="Monitor" Style="{StaticResource Fader}" Foreground="{DynamicResource Monitor}" Maximum="1" ValueChanged="OnFader" AutomationProperties.Name="Volume you hear"/></StackPanel>
+        <TextBlock Grid.Row="2" x:Name="VoiceValue" Style="{StaticResource Value}"/><TextBlock Grid.Row="2" Grid.Column="1" x:Name="MusicValue" Style="{StaticResource Value}"/><TextBlock Grid.Row="2" Grid.Column="2" x:Name="MonitorValue" Style="{StaticResource Value}"/>
+        <ToggleButton Grid.Row="3" x:Name="VoiceMute" Style="{StaticResource Mute}" Click="OnSwitch" AutomationProperties.Name="Mute your voice"/>
+        <ToggleButton Grid.Row="3" Grid.Column="1" x:Name="MusicMute" Style="{StaticResource Mute}" Click="OnSwitch" AutomationProperties.Name="Mute music in mic"/>
+        <ToggleButton Grid.Row="3" Grid.Column="2" x:Name="MonitorMute" Style="{StaticResource Mute}" Click="OnSwitch" AutomationProperties.Name="Mute what you hear"/>
+      </Grid>
+    </DockPanel>
+  </Border>
+</UserControl>

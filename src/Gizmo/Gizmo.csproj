@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained><RollForward>Major</RollForward>
+    <AssemblyName>Gizmo</AssemblyName>
+    <RootNamespace>Gizmo</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest><ApplicationIcon>Assets\gizmo.ico</ApplicationIcon><NoWarn>WFAC010;WFO0003</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup><Resource Include="Assets\gizmo.png" /><Resource Include="Assets\gizmo.ico" /></ItemGroup>
+  <ItemGroup><AssemblyMetadata Include="UpdateSource" Value="$(UpdateSource)" /></ItemGroup>
+  <ItemGroup><PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" /><Content Include="Assets\player\index.html" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="..\Gizmo.Core\Gizmo.Core.csproj" /></ItemGroup>
+</Project>

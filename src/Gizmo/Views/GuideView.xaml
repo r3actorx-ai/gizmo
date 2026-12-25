@@ -1,0 +1,40 @@
+<UserControl x:Class="Gizmo.Views.GuideView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="clr-namespace:Gizmo.Views">
+  <Border Background="{DynamicResource Base}">
+    <Grid MaxWidth="900" Margin="48,24,48,36">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <StackPanel Margin="0,12,36,0">
+        <Image Source="/Assets/gizmo.png" Width="72" Height="72" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality"/>
+        <TextBlock Style="{StaticResource H1}" Margin="0,18,0,20">Set up Gizmo</TextBlock>
+        <StackPanel x:Name="Steps"/>
+      </StackPanel>
+      <DockPanel Grid.Column="1" Margin="0,12,0,0">
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,20,0,0"><Button x:Name="Skip" Style="{StaticResource Quiet}" DockPanel.Dock="Left" Click="OnSkip">Skip the setup</Button><StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><Button x:Name="Back" Click="OnBack">Back</Button><Button x:Name="Next" Style="{StaticResource Primary}" Margin="8,0,0,0" MinWidth="110" Click="OnNext">Next</Button></StackPanel></DockPanel>
+        <Border Background="{DynamicResource Surface}" CornerRadius="18" Padding="30,26">
+          <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><Grid>
+            <StackPanel x:Name="S0"><TextBlock Style="{StaticResource H1}">Which mic do you use?</TextBlock>
+              <TextBlock Style="{StaticResource P}" Margin="0,8,0,16">Choose the one you use in Discord and games. You talk in it, and Gizmo's sounds come out of it too.</TextBlock>
+              <v:MicPicker x:Name="Mic"/>
+              <StackPanel x:Name="VoiceTest"><TextBlock Style="{StaticResource Small}" Margin="0,20,0,8">Say something. The bar should move.</TextBlock>
+                <Border Height="12" CornerRadius="6" Background="{DynamicResource Well}"><Border x:Name="VoiceBar" HorizontalAlignment="Left" Width="0" CornerRadius="6" Background="{DynamicResource Voice}"/></Border>
+                <CheckBox x:Name="Noise" Margin="0,22,0,0" Click="OnNoise">Clean background noise from my voice</CheckBox>
+                <TextBlock Style="{StaticResource Small}" Margin="0,6,60,0">Leave this off if another app already does it.</TextBlock></StackPanel></StackPanel>
+            <StackPanel x:Name="S1"><TextBlock Style="{StaticResource H1}">Where do you listen?</TextBlock>
+              <TextBlock Style="{StaticResource P}" Margin="0,8,0,16">Choose your headphones. With speakers, your mic would pick up the music a second time.</TextBlock>
+              <ComboBox x:Name="Monitor" SelectionChanged="OnMonitor" AutomationProperties.Name="Where you listen"/>
+              <Button HorizontalAlignment="Left" Margin="0,16,0,0" Click="OnTune">Play a test sound</Button></StackPanel>
+            <StackPanel x:Name="S2"><TextBlock Style="{StaticResource H1}">Set up Discord</TextBlock>
+              <TextBlock x:Name="DiscordMic" Style="{StaticResource P}" Margin="0,8,0,0"/>
+              <TextBlock Style="{StaticResource P}" Margin="0,14,0,0">On the same page, turn these off:</TextBlock>
+              <StackPanel Margin="0,8,0,0"><TextBlock Style="{StaticResource H2}" Margin="0,4">Noise suppression (choose None)</TextBlock><TextBlock Style="{StaticResource H2}" Margin="0,4">Echo cancellation</TextBlock><TextBlock Style="{StaticResource H2}" Margin="0,4">Automatic gain control</TextBlock></StackPanel>
+              <TextBlock Style="{StaticResource P}" Margin="0,14,0,0">Discord treats music as noise and would cut it out. Your voice still sounds clean, because it is cleaned before it gets there. In games, choose the same microphone in the voice chat settings.</TextBlock></StackPanel>
+            <StackPanel x:Name="S3"><TextBlock Style="{StaticResource H1}">Hear what others hear</TextBlock>
+              <TextBlock Style="{StaticResource P}" Margin="0,8,0,18">Talk for five seconds while a tune plays. Gizmo listens to your mic the way Discord does, then plays it back to you. Nothing is saved. If you are in a call, people hear this too.</TextBlock>
+              <Button x:Name="Record" Style="{StaticResource Primary}" HorizontalAlignment="Left" Click="OnRecord">Test my mic</Button>
+              <ProgressBar x:Name="RecordBar" Margin="0,18,0,0" Visibility="Hidden"/>
+              <TextBlock x:Name="RecordNote" Style="{StaticResource Small}" Margin="0,10,0,0"/></StackPanel>
+          </Grid></ScrollViewer>
+        </Border>
+      </DockPanel>
+    </Grid>
+  </Border>
+</UserControl>

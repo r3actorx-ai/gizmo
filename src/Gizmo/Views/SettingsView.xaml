@@ -1,0 +1,34 @@
+<UserControl x:Class="Gizmo.Views.SettingsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="clr-namespace:Gizmo.Views">
+  <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" Focusable="False">
+    <StackPanel MaxWidth="640" HorizontalAlignment="Left" Margin="2,0,20,30">
+      <TextBlock Style="{StaticResource H1}">Sound</TextBlock>
+      <TextBlock Style="{StaticResource Small}" Margin="0,16,0,6">Your mic: the one you use in Discord and games</TextBlock>
+      <v:MicPicker x:Name="Mic"/>
+      <TextBlock Style="{StaticResource Small}" Margin="0,22,0,6">Where you hear Gizmo</TextBlock>
+      <ComboBox x:Name="Monitor" SelectionChanged="OnDevice" AutomationProperties.Name="Where you hear Gizmo"/>
+      <StackPanel Orientation="Horizontal" Margin="0,14,0,0"><Button Click="OnDevices">Look for devices again</Button><Button Margin="8,0,0,0" Click="OnGuide">Open the setup guide</Button></StackPanel>
+      <TextBlock Style="{StaticResource Small}" Margin="0,20,0,4">How much music drops while you talk</TextBlock>
+      <DockPanel><TextBlock x:Name="LowerValue" DockPanel.Dock="Right" Style="{StaticResource P}" Width="48" TextAlignment="Right"/><Slider x:Name="LowerAmount" Minimum="0.1" Maximum="1" ValueChanged="OnLower" AutomationProperties.Name="How much music drops while you talk"/></DockPanel>
+
+      <TextBlock Style="{StaticResource H1}" Margin="0,40,0,14">Theme</TextBlock>
+      <WrapPanel x:Name="Themes"/>
+      <StackPanel x:Name="Custom" Margin="0,8,0,0">
+        <StackPanel Orientation="Horizontal"><StackPanel><TextBlock Style="{StaticResource Small}" Margin="0,0,0,6">Background</TextBlock><StackPanel Orientation="Horizontal"><TextBox x:Name="CustomBase" Width="110" MaxLength="7" TextChanged="OnColour" AutomationProperties.Name="Background colour"/><Button Margin="6,0,0,0" Click="OnPickBase">Pick</Button></StackPanel></StackPanel>
+          <StackPanel Margin="24,0,0,0"><TextBlock Style="{StaticResource Small}" Margin="0,0,0,6">Highlight</TextBlock><StackPanel Orientation="Horizontal"><TextBox x:Name="CustomAccent" Width="110" MaxLength="7" TextChanged="OnColour" AutomationProperties.Name="Highlight colour"/><Button Margin="6,0,0,0" Click="OnPickAccent">Pick</Button></StackPanel></StackPanel></StackPanel>
+      </StackPanel>
+
+      <TextBlock Style="{StaticResource H1}" Margin="0,40,0,4">Shortcuts</TextBlock>
+      <TextBlock Style="{StaticResource Small}" Margin="0,0,0,12">These work in any app or game. Give a sound, song or playlist its own by right-clicking it.</TextBlock>
+      <StackPanel x:Name="Shortcuts"/>
+
+      <TextBlock Style="{StaticResource H1}" Margin="0,34,0,16">Gizmo</TextBlock>
+      <CheckBox x:Name="AutoStart" Click="OnApp" Margin="0,0,0,14">Start when my PC starts</CheckBox>
+      <CheckBox x:Name="Minimized" Click="OnApp" Margin="0,0,0,14">Stay hidden next to the clock when it starts with my PC</CheckBox>
+      <CheckBox x:Name="Tray" Click="OnApp" Margin="0,0,0,20">Keep running when I close the window</CheckBox>
+      <TextBlock Style="{StaticResource Small}" Margin="0,0,0,6">Downloads go to</TextBlock>
+      <DockPanel><Button DockPanel.Dock="Right" Margin="8,0,0,0" Click="OnOpenFolder">Open</Button><Button DockPanel.Dock="Right" Margin="8,0,0,0" Click="OnFolder">Change</Button><TextBox x:Name="Folder" IsReadOnly="True" AutomationProperties.Name="Download folder"/></DockPanel>
+      <StackPanel Orientation="Horizontal" Margin="0,20,0,0"><Button x:Name="Update" Click="OnUpdate">Update link downloader</Button><Button x:Name="Unlink" Margin="8,0,0,0" Click="OnUnlink">Unlink Spotify</Button></StackPanel>
+      <StackPanel Orientation="Horizontal" Margin="0,24,0,0"><Button x:Name="CheckUpdate" Click="OnCheckUpdate" Margin="0,0,14,0">Check for updates</Button><TextBlock x:Name="Version" Style="{StaticResource Small}" VerticalAlignment="Center"/></StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Gizmo</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe,#p{width:100%;height:100%;border:0;display:block}</style></head>
+<body><div id="p"></div>
+<script>
+// YouTube's official player. Gizmo only tells it what to play.
+var player, wanted = 100;
+function tell(o) { chrome.webview.postMessage(o); }
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('p', { width: '100%', height: '100%', playerVars: { autoplay: 1, playsinline: 1, rel: 0, origin: location.origin }, events: {
+    onReady: function () { tell({ e: 'ready' }); },
+    onStateChange: function (x) { player.setVolume(wanted); tell({ e: 'state', n: x.data }); },
+    onError: function (x) { tell({ e: 'error', n: x.data }); } } });
+}
+function load(id) { player.unMute(); player.setVolume(wanted); player.loadVideoById(id); }
+function volume(v) { wanted = v; if (player && player.setVolume) player.setVolume(v); }
+function info() { var d = player.getVideoData() || {}; return { state: player.getPlayerState(), at: player.getCurrentTime() || 0, length: player.getDuration() || 0, id: d.video_id || '' }; }
+var s = document.createElement('script');
+s.src = 'https://www.youtube.com/iframe_api';
+s.onerror = function () { tell({ e: 'offline' }); };
+document.body.appendChild(s);
+</script></body></html>

@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <Version>1.1.0</Version>
+    <!-- Where Gizmo looks for updates: the "updates" branch of its GitHub page. Empty turns updates off. -->
+    <UpdateSource>https://raw.githubusercontent.com/r3actorx-ai/gizmo/updates</UpdateSource>
+    <Product>Gizmo</Product>
+    <Company>Gizmo</Company>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+</Project>
